@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TrendHeaven</title>
+    {% load static %}
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+      <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="shop-name">Trend Heaven Shop</span>
+        <span class="shop-name" style="padding-left: 15px">
+          {% if request.session.username %} {{ request.session.username }}
+          {%else %} Guest {% endif %}
+        </span>
+      </div>
+      <div class="nav-right">
+        <a href="/home/">Home</a>
+        <a href="/cart/">Cart</a>
+        <!-- Category Dropdown -->
+        <li class="dropdown">
+          <a href="">Category ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="/mobile/">Mobiles</a></li>
+            <li><a href="/laptop/">Laptops</a></li>
+            <li><a href="/powerbank/">Power Bank</a></li>
+            <li><a href="/headset/">Headset</a></li>
+            <li><a href="/shoes/">Shoes</a></li>
+          </ul>
+        </li>
+        <!-- Settings Dropdown -->
+        <li class="dropdown">
+          <a href="">Settings ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="/account/">Account</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li>
+              <a href="/logout/">
+                <button type="submit">Logout</button>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </div>
+    </nav>
+    {% if messages %}
+    <div class='msg'>
+      {% for message in messages %}
+      <div class="{{message.tags}}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <!-- Page Content -->
+    <div class="content">{% block content %} {% endblock %}</div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+      crossorigin="anonymous"
+    ></script>
+
+      <!-- Footer -->
+<footer class="footer" id="contact">
+  <div class="footer-container">
+    
+    <!-- Quick Links - Left -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="/home/">Home</a></li>
+        <li><a href="/dashboard/">Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+
+    <!-- About Us - Center -->
+    <div class="footer-about" id="about">
+      <h3>About Us</h3>
+      <p>
+        Trend Heaven is your go-to store for the latest gadgets, electronics,
+        and accessories. We provide quality products at the best prices.
+      </p>
+    </div>
+
+    <!-- Contact - Right -->
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:Ruthiramoorthi4204@gmail.com" target="_blank"> support@trendheaven.com</p></a>
+      <p>Phone: <a href="tel:6382790456" target="_blank">+91 63827 90456</p></a>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/ruthiramoorthi.ruthiramoorthi.7" class="facebook" target="_blank"><i class="bx bxl-facebook"></i></a>
+        <a href="https://www.instagram.com/mr__alone__king_420/" class="instagram" target="_blank"><i class="bx bxl-instagram"></i></a>
+        <a href="https://x.com/Ruthiramoo43075" class="twitter" target="_blank"><i class="bx bxl-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/ruthiramoorthi-v-41a435296/" class="linkedin" target="_blank"><i class="bx bxl-linkedin"></i></a>
+        <a href="https://www.youtube.com/@SoloKingGamingYt" class="youtube" target="_blank"><i class="bx bxl-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>Copyrights © 2025 Trend Heaven. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

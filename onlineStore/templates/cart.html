@@ -1,0 +1,22 @@
+{% extends 'base.html' %} {%load static %} {%block content %} 
+<div class="cart-container">
+  {% if cart_items %} {% for item in cart_items %}
+  <div class="cart-item">
+    <img src="{{ item.product_image }}" alt="Image" class="cart-img" />
+    <h3 class="cart-name">{{ item.product_name }}</h3>
+    <p class="cart-price">₹ {{ item.product_price }}</p>
+    <form method="POST" action="{% url 'Remove_cart' item.id %}">
+      {% csrf_token %}
+      <button type="submit" class="remove-btn">Remove</button>
+    </form>
+  </div>
+  {%endfor%} {%else%}
+  <div class="empty-cart">
+    <h3>Your cart is empty.</h3>
+    <img src="{% static 'images/shopping3.jpeg' %}" alt="Empty Cart" />
+    <br />
+    <a href="/home/"><button class="continue-btn">Continue Shopping</button></a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
