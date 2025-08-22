@@ -1,0 +1,126 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<section class="about-section">
+  <div class="container">
+    <h1>About Us</h1>
+
+    <!-- About Text & Image -->
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          Welcome to <strong>Trend Heavan Shop</strong> – your go-to online
+          store for quality tech, fashion, and lifestyle products. Our goal is
+          to provide a seamless shopping experience for customers worldwide.
+        </p>
+        <p>
+          Founded in 2023, we started with a simple idea: make online shopping
+          enjoyable and trustworthy for everyone.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="{% static 'images/shopping3.jpeg' %}" alt="About ShopEase" />
+      </div>
+    </div>
+
+    <!-- Our Mission & Vision -->
+    <div class="mission-vision">
+      <div class="mission">
+        <h2>Our Mission</h2>
+        <p>
+          Deliver high-quality products at competitive prices with exceptional
+          customer service.
+        </p>
+      </div>
+      <div class="vision">
+        <h2>Our Vision</h2>
+        <p>
+          To become the most trusted online store, where shopping is seamless
+          and enjoyable for everyone.
+        </p>
+      </div>
+    </div>
+
+    <!-- Our Story / Timeline -->
+    <div class="our-story">
+      <h2>Our Story</h2>
+      <ul>
+        <li>
+          <strong>2023:</strong> Trend Heavan founded with a mission to simplify
+          online shopping.
+        </li>
+        <li>
+          <strong>2024:</strong> Expanded product range to include electronics,
+          fashion, and lifestyle.
+        </li>
+        <li>
+          <strong>2025:</strong> Reached 50,000 satisfied customers and launched
+          mobile app.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Core Values -->
+    <div class="core-values">
+      <h2>Our Core Values</h2>
+      <ul>
+        <li>
+          <strong>Customer First:</strong> Everything we do revolves around our
+          customers.
+        </li>
+        <li>
+          <strong>Integrity:</strong> Honest products, transparent pricing, and
+          reliable service.
+        </li>
+        <li>
+          <strong>Innovation:</strong> Always improving and introducing new ways
+          to enhance shopping.
+        </li>
+        <li>
+          <strong>Quality:</strong> Only the best products make it to our store.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="why-choose-us">
+      <h2>Why Choose Trend Heavan?</h2>
+      <ul>
+        <li>Wide range of products at competitive prices</li>
+        <li>Fast delivery and easy returns</li>
+        <li>Trusted by thousands of customers</li>
+        <li>Secure and hassle-free online shopping</li>
+      </ul>
+    </div>
+
+    <!-- Optional: Customer Testimonials -->
+    <div class="testimonials">
+      <h2>What Our Customers Say</h2>
+      <div class="testimonial-cards">
+        <div class="testimonial">
+          <p>
+            "Excellent service and fast delivery! Highly recommend ShopEase."
+          </p>
+          <strong>- Priya S.</strong>
+        </div>
+        <div class="testimonial">
+          <p>
+            "Great quality products at affordable prices. I always shop here."
+          </p>
+          <strong>- Rohit K.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional: Sustainability / CSR -->
+    <div class="sustainability">
+      <h2>Our Commitment</h2>
+      <p>
+        We believe in responsible business. From eco-friendly packaging to
+        supporting local communities, ShopEase strives to make a positive
+        impact.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

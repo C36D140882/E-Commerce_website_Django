@@ -1,12 +1,23 @@
 from django.shortcuts import render,redirect
 from django.contrib import messages
-from .models import Registerpage,Product
+from flask import json
+from decimal import Decimal
+from django.http import JsonResponse
+from .models import Registerpage,Product,Feedback, Orderpage
 from datetime import datetime
 from .decorators import login_Required
 
 @login_Required
 def Home_page(request):
     return render(request,'home.html')
+
+@login_Required
+def About(request):
+    return render(request,'about.html')
+
+@login_Required
+def Contact(request):
+    return render(request,'contact.html')
 
 #---- Cart ----
 @login_Required
@@ -27,10 +38,22 @@ def Addcart(request):
             Product.objects.create(**product)
             return redirect('/cart/')
     category=request.POST.get('category','mobile')
-    all_category=['mobile','laptop','headset','powerbank','shoes']
+    all_category=['mobile','laptop','headset','powerbank','shoes',
+                  'smartwatch','tablet','speaker','camera','charger']
     if category not in all_category:
         category='mobile'
     return render(request,f'{category}.html')
+
+#---quantity Cart ----
+def update_cart_quantity(request, item_id):
+    if request.method == "POST":
+        data = json.loads(request.body)
+        quantity = int(data.get("quantity", 1))
+        cart_item = Product.objects.get(id=item_id, user=request.user)
+        cart_item.quantity = quantity
+        cart_item.save()
+        return JsonResponse({"success": True, "quantity": quantity})
+    return JsonResponse({"success": False})
 
 #---product Remove Cart ----
 def Remove_cart(request,id:int):
@@ -99,13 +122,22 @@ def account_page(request):
         'user': user
     }
     return render(request,'account.html',context)
-   
-#--- All Category ----  
-# @login_Required
-# def All_Category(request, page_name: str):
-#     template_name=f'{page_name.lower()}.html'
-#     return render(request,template_name)
 
+#---- Feadback ----
+@login_Required
+def Feedback_page(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        rate= request.POST.get('rating')
+        message = request.POST.get('message')
+        user={'name':name,'email':email,'rate':rate,'message':message}
+        Feedback.objects.create(**user)
+        messages.success(request, "Thank you for your feedback!")
+        return redirect('/feedback/')
+    return render(request,'feedback.html')
+    
+#--- All Category ---- 
 @login_Required
 def Mobile(request):
     return render(request,'mobile.html')
@@ -125,3 +157,91 @@ def Powerbank(request):
 @login_Required
 def Shoes(request):
     return render(request,'shoes.html')
+
+@login_Required
+def Watch(request):
+    return render(request,'watch.html')
+
+@login_Required
+def Camera(request):
+    return render(request,'camera.html')
+
+@login_Required
+def Charger(request):
+    return render(request,'charger.html')
+
+@login_Required
+def Tab(request):
+    return render(request,'tab.html')
+
+@login_Required
+def Speaker(request):
+    return render(request,'speaker.html')
+
+
+#---- Order ----
+@login_Required
+def Buy_now(request):
+    if request.method == "POST":
+        name = request.POST.get('name')
+        price = request.POST.get("price")
+        image = request.POST.get("image")
+        category = request.POST.get("category")
+        quantity = request.POST.get("quantity") 
+        price = Decimal(price)
+        quantity = int(quantity)
+        subtotal = price * quantity
+        gst = subtotal * Decimal("0.2")       
+        discount = subtotal * Decimal("0.25") 
+        total = subtotal + gst - discount
+
+        order = {
+            "name": name,
+            "price": price,
+            "image": image,
+            "category": category,
+            "quantity": quantity,
+            "subtotal": subtotal,
+            "gst": gst,
+            "discount": discount,
+            "total": total
+        }
+
+        return render(request, "placeorder.html", {"order": order, 'price':order['price'] * order['quantity']})
+
+    return redirect("/home/")    
+
+@login_Required
+def Place_order(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        price = Decimal(request.POST.get("price"))
+        image = request.POST.get("image")
+        category = request.POST.get("category")
+        quantity = int(request.POST.get("quantity"))
+        customer_name = request.POST.get("customer_name")
+        email = request.POST.get("email")
+        phone = request.POST.get("phone")
+        address = request.POST.get("address")
+
+        subtotal = price * quantity
+        gst = subtotal * Decimal("0.2")       
+        discount = subtotal * Decimal("0.25") 
+        total_amount = subtotal + gst - discount
+
+        order = Orderpage.objects.create(
+            name=name,
+            category=category,
+            price=price,
+            image=image,
+            quantity=quantity,
+            customer_name=customer_name,
+            email=email,
+            phone=phone,
+            address=address,
+            gst=gst,
+            discount=discount,
+            total_amount=total_amount
+        )
+        return render( request, "success.html", {"order": order, "total_price": total_amount,})
+    return redirect("/home/")

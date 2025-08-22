@@ -24,7 +24,16 @@
         required
       />
       <label for="phone">Mobile No:</label>
-      <input type="number" id="phone" name="phone_num" required />
+      <input
+        type="tel"
+        id="phone"
+        name="phone_num"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        minlength="10"
+        title="Please enter a valid 10-digit mobile number"
+        required
+      />
       <center style="padding-bottom: 10px">
         {% if messages %}
         <div>

@@ -18,51 +18,90 @@
   </head>
   <body>
     <!-- Navbar -->
-    <nav class="navbar">
-      <div class="nav-left">
-        <span class="shop-name">Trend Heaven Shop</span>
-        <span class="shop-name" style="padding-left: 15px">
-          {% if request.session.username %} {{ request.session.username }}
-          {%else %} Guest {% endif %}
-        </span>
-      </div>
-      <div class="nav-right">
-        <a href="/home/">Home</a>
-        <a href="/cart/">Cart</a>
-        <!-- Category Dropdown -->
-        <li class="dropdown">
-          <a href="">Category ▼</a>
-          <ul class="dropdown-menu">
-            <li><a href="/mobile/">Mobiles</a></li>
-            <li><a href="/laptop/">Laptops</a></li>
-            <li><a href="/powerbank/">Power Bank</a></li>
-            <li><a href="/headset/">Headset</a></li>
-            <li><a href="/shoes/">Shoes</a></li>
-          </ul>
+  <nav class="navbar navbar-expand-lg" style="background-color: #0083b0;">
+  <div class="container-fluid">
+    <h3 class="navbar-brand text-white">Trend Heaven Shop</h3>
+    <span class="text-white ms-2">
+      {% if request.session.username %} <h5>{{ request.session.username }}</h5>
+      {% else %} Guest {% endif %}
+    </span>
+    <button
+      class="navbar-toggler text-white"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link text-white" href="/home/">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="/cart/">Cart</a></li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle text-white"
+            href=""
+            id="categoryDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Category
+          </a>
+        <ul class="dropdown-menu scrollable-dropdown">
+          <li><a class="dropdown-item" href="/mobile/">Mobiles</a></li>
+          <li><a class="dropdown-item" href="/laptop/">Laptops</a></li>
+          <li><a class="dropdown-item" href="/powerbank/">Power Bank</a></li>
+          <li><a class="dropdown-item" href="/headset/">Headset</a></li>
+          <li><a class="dropdown-item" href="/watch/">Watch</a></li>
+          <li><a class="dropdown-item" href="/tab/">Tab</a></li>
+          <li><a class="dropdown-item" href="/speaker/">Speaker</a></li>
+          <li><a class="dropdown-item" href="/shoes/">Shoes</a></li>
+          <li><a class="dropdown-item" href="/camera/">Camera</a></li>
+          <li><a class="dropdown-item" href="/charger/">Charger</a></li>
+        </ul>
         </li>
-        <!-- Settings Dropdown -->
-        <li class="dropdown">
-          <a href="">Settings ▼</a>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle text-white"
+            href=""
+            id="settingsDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Settings
+          </a>
           <ul class="dropdown-menu">
-            <li><a href="/account/">Account</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#about">About Us</a></li>
+            <li><a class="dropdown-item" href="/account/">Account</a></li>
+            <li><a class="dropdown-item" href="/contact/">Contact</a></li>
+            <li><a class="dropdown-item" href="/about/">About Us</a></li>
             <li>
-              <a href="/logout/">
-                <button type="submit">Logout</button>
+              <a class="dropdown-item" href="/logout/">
+                <button type="submit" class="btn btn-sm btn-danger">Logout</button>
               </a>
             </li>
           </ul>
         </li>
-      </div>
-    </nav>
+      </ul>
+    </div>
+  </div>
+  </nav>
     {% if messages %}
-    <div class='msg'>
+    <div class='msg' id='msg'>
       {% for message in messages %}
       <div class="{{message.tags}}">{{ message }}</div>
       {% endfor %}
     </div>
     {% endif %}
+    <script>
+      setTimeout(function () {
+        document.getElementById('msg').style.display = 'none';
+      }, 2000);
+    </script>  
     <!-- Page Content -->
     <div class="content">{% block content %} {% endblock %}</div>
     <script
@@ -81,8 +120,9 @@
       <ul>
         <li><a href="/home/">Home</a></li>
         <li><a href="/dashboard/">Shop</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/feedback/">Feedback</a></li>
       </ul>
     </div>
 
